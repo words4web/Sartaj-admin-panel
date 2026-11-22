@@ -19,6 +19,7 @@ export default function NewBannerPage() {
         title: values?.title || undefined,
         link: values?.link || undefined,
         targetPlatform: values?.targetPlatform || "both",
+        storeScope: values?.storeScope || "main",
         isActive: values?.isActive,
         image: values?.image!,
       },
@@ -43,6 +44,7 @@ export default function NewBannerPage() {
             title: EMPTY_TRANSLATION,
             link: "",
             targetPlatform: "both",
+            storeScope: "main",
             isActive: true,
             image: null,
           }}

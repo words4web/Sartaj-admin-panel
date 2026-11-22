@@ -60,7 +60,7 @@ export default function BannerDetailsPage() {
                   values={{ title: banner.title }}
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-gray-100">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-gray-100">
                   <div>
                     <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold mb-2">
                       Target Link
@@ -81,6 +81,26 @@ export default function BannerDetailsPage() {
                           : banner?.targetPlatform === "mobile"
                             ? "Mobile App Only"
                             : banner?.targetPlatform || "Both"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold mb-2">
+                      Storefront Channel
+                    </p>
+                    <p
+                      className={`text-sm font-medium break-all px-3 py-2 rounded-lg border ${
+                        banner?.storeScope === "rtc"
+                          ? "text-orange-700 bg-orange-50 border-orange-200"
+                          : banner?.storeScope === "all"
+                            ? "text-blue-700 bg-blue-50 border-blue-200"
+                            : "text-emerald-700 bg-emerald-50 border-emerald-200"
+                      }`}
+                    >
+                      {banner?.storeScope === "rtc"
+                        ? "RTC Store Only"
+                        : banner?.storeScope === "all"
+                          ? "All Storefronts"
+                          : "Main Store Only"}
                     </p>
                   </div>
                 </div>

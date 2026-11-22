@@ -15,6 +15,8 @@ const buildBannerFormData = (data: Partial<CreateBannerPayload>): FormData => {
   if (data.link !== undefined) formData.append("link", data.link);
   if (data.targetPlatform !== undefined)
     formData.append("targetPlatform", data.targetPlatform);
+  if (data.storeScope !== undefined)
+    formData.append("storeScope", data.storeScope);
   if (data.isActive !== undefined)
     formData.append("isActive", String(data.isActive));
   if (data.image) {
