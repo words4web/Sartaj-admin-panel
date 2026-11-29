@@ -1,4 +1,5 @@
 import { IAddress } from "../customer/customer.types";
+import { EStoreScope } from "../storeScope.types";
 
 export enum OrderStatusEnum {
   PAYMENT_PENDING = "payment_pending",
@@ -108,6 +109,7 @@ export interface OrderAddressSnapshot {
 export interface Order {
   _id: string;
   orderId: string;
+  storeScope: EStoreScope;
   customer: OrderCustomerSummary;
   items: OrderItem[];
   priceBreakdown: IPriceBreakdownItem[];
@@ -186,6 +188,7 @@ export interface OrderFilters {
   limit?: number;
   status?: OrderStatus;
   orderTab?: OrderTab;
+  storeScope?: EStoreScope;
 }
 
 export interface UpdateOrderStatusPayload {
