@@ -9,6 +9,7 @@ import { Pagination } from "@/components/common/Pagination";
 import { ROUTES } from "@/constants/routes";
 import { useOrders } from "@/services/order/order.queries";
 import { Order, OrderStatus } from "@/types/order/order.types";
+import { EStoreScope, STORE_SCOPE_OPTIONS } from "@/types/storeScope.types";
 import { FilterBar } from "@/components/common/FilterBar";
 import {
   formatDateTime,
@@ -28,6 +29,7 @@ export default function OrdersPage() {
   const limit = Number(searchParams?.get("limit")) || 50;
   const page = Number(searchParams?.get("page")) || 1;
   const status = (searchParams?.get("status") as OrderStatus | "all") || "all";
+  const storeScope = (searchParams?.get("storeScope") as EStoreScope | "all") || "all";
 
   const updateParams = (
     updates: Record<string, string | number | null | undefined>,
@@ -54,6 +56,13 @@ export default function OrdersPage() {
     });
   };
 
+  const setStoreScope = (newScope: string) => {
+    updateParams({
+      storeScope: newScope === "all" ? null : newScope,
+      page: 1,
+    });
+  };
+
   const {
     data: response,
     isLoading,
@@ -63,6 +72,7 @@ export default function OrdersPage() {
     page,
     limit,
     status: status === "all" ? undefined : status,
+    storeScope: storeScope === "all" ? undefined : storeScope,
   });
 
   const orders = response?.data ?? [];
@@ -72,6 +82,22 @@ export default function OrdersPage() {
   const columns: Column<Order>[] = useMemo(
     () => [
       { key: "orderId", label: "Order ID" },
+      {
+        key: "storeScope",
+        label: "Channel",
+        render: (_: any, row: Order) => (
+          <Badge
+            variant="outline"
+            className={
+              row?.storeScope === EStoreScope.RTC
+                ? "border-orange-200 bg-orange-100 text-orange-800 font-medium"
+                : "border-blue-200 bg-blue-100 text-blue-800 font-medium"
+            }
+          >
+            {row?.storeScope === EStoreScope.RTC ? "RTC Store" : "Main Store"}
+          </Badge>
+        ),
+      },
       {
         key: "customer",
         label: "Customer",
@@ -119,6 +145,15 @@ export default function OrdersPage() {
 
       <FilterBar
         filters={[
+          {
+            key: "storeScope",
+            label: "Channel",
+            value: storeScope,
+            onChange: (val) => {
+              setStoreScope(val as "main" | "rtc" | "all");
+            },
+            options: [...STORE_SCOPE_OPTIONS],
+          },
           {
             key: "status",
             label: "Status",

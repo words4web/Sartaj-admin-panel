@@ -28,6 +28,7 @@ export default function EditBannerPage() {
           link: values?.link,
           image: values?.image,
           targetPlatform: values?.targetPlatform,
+          storeScope: values?.storeScope,
           isActive: values?.isActive,
         },
       });
@@ -60,6 +61,7 @@ export default function EditBannerPage() {
               title: banner?.title || EMPTY_TRANSLATION,
               link: banner?.link || "",
               targetPlatform: banner?.targetPlatform || "both",
+              storeScope: banner?.storeScope || "main",
               isActive: banner?.isActive ?? true,
               existingImage: banner?.image,
             }}

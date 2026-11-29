@@ -151,6 +151,30 @@ export default function BannersPage() {
         },
       },
       {
+        key: "storeScope",
+        label: "Store",
+        render: (_: any, row: IBanner) => {
+          const storeScope = row?.storeScope || "main";
+          const labels: Record<string, string> = {
+            main: "Main",
+            rtc: "RTC",
+            all: "All Stores",
+          };
+          const colors: Record<string, string> = {
+            main: "bg-blue-50 text-blue-700 border-blue-200",
+            rtc: "bg-amber-50 text-amber-700 border-amber-200",
+            all: "bg-purple-50 text-purple-700 border-purple-200",
+          };
+          return (
+            <Badge
+              variant="outline"
+              className={colors[storeScope] || "bg-gray-50 text-gray-700 border-gray-200"}>
+              {labels[storeScope] || storeScope}
+            </Badge>
+          );
+        },
+      },
+      {
         key: "createdAt",
         label: "Created",
         render: (_: any, row: IBanner) => (

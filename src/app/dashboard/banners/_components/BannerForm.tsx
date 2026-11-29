@@ -17,7 +17,12 @@ import {
   TranslationInput,
   LangCode,
 } from "@/components/common/TranslationInput";
-import { BannerFormProps, BannerFormValues } from "@/types/banner/banner.types";
+import {
+  BannerFormProps,
+  BannerFormValues,
+  BANNER_PLATFORM_OPTIONS,
+  BANNER_STORE_SCOPE_OPTIONS,
+} from "@/types/banner/banner.types";
 
 export default function BannerForm({
   initialValues,
@@ -122,9 +127,31 @@ export default function BannerForm({
             <SelectValue placeholder="Select Target Platform" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="both">Both Website & Mobile App</SelectItem>
-            <SelectItem value="web">Website only</SelectItem>
-            <SelectItem value="mobile">Mobile App only</SelectItem>
+            {BANNER_PLATFORM_OPTIONS.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="store-scope">Storefront Channel</Label>
+        <Select
+          value={values?.storeScope || "main"}
+          onValueChange={(val: any) =>
+            setValues((v) => ({ ...v, storeScope: val }))
+          }>
+          <SelectTrigger className="w-full max-w-[400px] h-10 bg-white border-gray-200">
+            <SelectValue placeholder="Select Storefront Channel" />
+          </SelectTrigger>
+          <SelectContent>
+            {BANNER_STORE_SCOPE_OPTIONS.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>
