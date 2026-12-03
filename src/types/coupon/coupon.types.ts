@@ -24,6 +24,8 @@ export interface ICoupon {
   expiryDate: string;
   isActive: boolean;
   isDeleted: boolean;
+  isCustomerSpecific?: boolean;
+  allowedEmails?: string[];
   usageCount?: number;
   createdAt: string;
   updatedAt: string;
@@ -41,6 +43,8 @@ export interface CreateCouponPayload {
   startDate: string;
   expiryDate: string;
   isActive?: boolean;
+  isCustomerSpecific?: boolean;
+  allowedEmails?: string[];
 }
 
 export interface UpdateCouponPayload extends Partial<CreateCouponPayload> {}
@@ -70,6 +74,8 @@ export type CouponFormValues = {
   startDate: string;
   expiryDate: string;
   isActive: boolean;
+  isCustomerSpecific?: boolean;
+  allowedEmails?: string[];
 };
 
 export type CouponFormProps = {

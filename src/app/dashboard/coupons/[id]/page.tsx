@@ -59,7 +59,10 @@ export default function CouponDetailsPage() {
       ) : isError || !coupon ? (
         <Card className="p-6">
           <CommonError
-            message={getErrorMessage(error) || "Failed to load coupon details. Please check your connection."}
+            message={
+              getErrorMessage(error) ||
+              "Failed to load coupon details. Please check your connection."
+            }
             onRetry={refetch}
           />
         </Card>
@@ -161,7 +164,7 @@ export default function CouponDetailsPage() {
                     {coupon?.visibility}
                   </p>
                 </div>
- 
+
                 <div>
                   <p className="text-xs text-gray-500 uppercase">Times Used</p>
                   <p className="font-medium text-green-600">
@@ -182,6 +185,31 @@ export default function CouponDetailsPage() {
                       {superCategoryName}
                     </p>
                   </div>
+                  <div className="mt-3">
+                    <p className="text-xs text-gray-500 uppercase">
+                      Customer Specific
+                    </p>
+                    <p className="font-medium text-gray-900">
+                      {coupon?.isCustomerSpecific ? "Yes" : "No"}
+                    </p>
+                  </div>
+                  {coupon?.isCustomerSpecific &&
+                    (coupon?.allowedEmails?.length ?? 0) > 0 && (
+                      <div className="mt-3">
+                        <p className="text-xs text-gray-500 uppercase mb-1.5">
+                          Allowed Emails ({coupon.allowedEmails?.length})
+                        </p>
+                        <div className="flex flex-wrap gap-1.5 max-h-[160px] overflow-y-auto">
+                          {coupon.allowedEmails?.map((email) => (
+                            <span
+                              key={email}
+                              className="inline-block text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full">
+                              {email}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                 </div>
               </div>
             </Card>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import {
   CouponFormProps,
   CouponFormValues,
+  ECouponVisibility,
   EDiscountType,
 } from "@/types/coupon/coupon.types";
 import { isTranslationComplete } from "@/utils/translation.utils";
@@ -67,6 +68,21 @@ export default function CouponForm({
       dayjs(values.startDate).isAfter(dayjs(values.expiryDate))
     ) {
       nextErrors.expiryDate = "Expiry date must be after start date";
+    }
+
+    if (
+      values?.isCustomerSpecific &&
+      values?.visibility !== ECouponVisibility.PRIVATE
+    ) {
+      nextErrors.isCustomerSpecific =
+        "Customer-specific coupons must have Private visibility";
+    }
+
+    if (
+      values?.isCustomerSpecific &&
+      (!values?.allowedEmails || values.allowedEmails.length === 0)
+    ) {
+      nextErrors.allowedEmails = "At least one customer email is required";
     }
 
     if (Object.keys(nextErrors).length) {

@@ -78,6 +78,8 @@ export default function EditCouponPage() {
                 ? dayjs(coupon?.expiryDate).format("YYYY-MM-DD")
                 : "",
               isActive: coupon?.isActive ?? true,
+              isCustomerSpecific: coupon?.isCustomerSpecific ?? false,
+              allowedEmails: coupon?.allowedEmails ?? [],
             }}
             isSubmitting={updateMutation.isPending}
             onSubmit={handleSubmit}
